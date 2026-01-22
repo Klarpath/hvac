@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hvac.klarpath.com/sitemap.xml

@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Schedule HVAC Service</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Book an HVAC service appointment online. Choose a convenient time for repairs, maintenance, or installation.">
+    <link rel="canonical" href="https://hvac.klarpath.com/booking.html">
+    <meta property="og:title" content="Book Appointment - CoolBreeze HVAC">
+    <meta property="og:description" content="Easy online booking for HVAC services in London.">
+
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans" rel="stylesheet">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="css/templatemo-business-oriented.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="shortcut icon" href="https://cdn-icons-png.flaticon.com/512/1836/1836037.png" type="image/png">
+    <style>
+        /* Fake Calendar Styles */
+        .calendar-wrapper {
+            max-width: 400px;
+            margin: 0 auto;
+            background: #fff;
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            padding: 20px;
+            font-family: 'Open Sans', sans-serif;
+        }
+        .calendar-header {
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: 600;
+            color: #3c4043;
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            font-size: 14px;
+        }
+        .cal-day-name { color: #70757a; font-size: 12px; margin-bottom: 10px; }
+        .cal-day { height: 40px; line-height: 40px; border-radius: 50%; margin: 2px auto; width: 40px; cursor: default; }
+        .cal-day.current-date { background-color: #1a73e8; color: white; } /* Google Blue */
+        .cal-day.booked-date { background-color: #d93025; color: white; } /* Google Red */
+        .cal-day.empty { pointer-events: none; }
+        
+        .booking-details-box {
+            margin-top: 20px;
+            background-color: #f1f3f4;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: left;
+            font-size: 14px;
+            color: #3c4043;
+        }
+        .booking-details-box strong { color: #202124; }
+        
+        /* Inline Calendar Adjustments */
+        .flatpickr-calendar.inline { margin: 0 auto; box-shadow: none; border: 1px solid #e6e6e6; }
+        .flatpickr-time { border-top: 1px solid #e6e6e6 !important; }
+
+        /* Time Slot Buttons */
+        .time-slot {
+            display: inline-block;
+            padding: 12px 20px;
+            margin: 6px;
+            background-color: #fff;
+            border: 1px solid #0099FF;
+            color: #0099FF;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .time-slot:hover, .time-slot.selected {
+            background-color: #0099FF;
+            color: white;
+            text-decoration: none;
+        }
+        .time-slot.disabled {
+            background-color: #f1f3f4;
+            border-color: #dadce0;
+            color: #b0b0b0;
+            cursor: not-allowed;
+            pointer-events: none;
+            text-decoration: line-through;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="parallax-1" class="parallax-window" data-parallax="scroll" data-image-src="https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&amp;w=1920&amp;auto=format&amp;fit=crop">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+                    <div class="tm-logo">
+                        <i class="fas fa-fan fa-5x mr-5"></i>
+                        <span class="text-uppercase tm-logo-text">CoolBreeze HVAC</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- HEADER -->
+<div class="tm-nav-container-outer">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <nav class="navbar navbar-expand-lg" id="tm-main-nav">
+                    <button class="navbar-toggler toggler-example" type="button"
+                        data-toggle="collapse" data-target="#navbar-nav">
+                        <span class="dark-blue-text"><i class="fas fa-bars"></i></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse tm-nav" id="navbar-nav">
+                        <ul class="navbar-nav ml-auto">
+
+                            <li class="nav-item">
+                                <a class="nav-link tm-nav-link" href="index.html">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link tm-nav-link" href="services.html">Services</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link tm-nav-link" href="about.html">About</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link tm-nav-link" href="contact.html">Contact</a>
+                            </li>
+                            <li class="nav-item active">
+                                <a class="nav-link tm-nav-link" href="booking.html">Book An Appointment <span class="sr-only">(current)</span></a>
+                            </li>
+
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE CONTENT -->
+<div class="container-fluid mt-7 mb-7">
+    <div class="row">
+        <div class="col-12 text-center">
+            <h3 class="tm-title-gray mb-4">Schedule HVAC Service</h3>
+            <hr class="mb-8 tm-hr tm-hr-s mx-auto">
+            <p class="mb-5">
+                Choose a convenient time for our certified technician to visit your property for repairs, maintenance, or estimates.
+            </p>
+        </div>
+    </div>
+
+    <div class="row" id="booking-section">
+        <div class="col-12 tm-bg-gray tm-box">
+            <section class="tm-contact-form-box mx-auto">
+                <form id="booking-form" class="tm-contact-form">
+                    <div class="form-group">
+                        <input type="text" name="name" class="form-control rounded-0" placeholder="Name" required />
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" class="form-control rounded-0" placeholder="Email" required />
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" name="phone" class="form-control rounded-0" placeholder="Phone" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="mb-3 text-muted d-block text-center">1. Select a Date</label>
+                        <input type="text" id="date-picker" name="date" class="form-control rounded-0" placeholder="Select Date" style="display: none;" required />
+                    </div>
+                    <div class="form-group" id="slots-group" style="display:none;">
+                        <label class="mb-3 text-muted d-block text-center">2. Select a Time Slot</label>
+                        <div id="time-slots-container" class="text-center"></div>
+                        <input type="hidden" name="time" id="selected_time" required />
+                    </div>
+                    <div class="form-group">
+                        <textarea rows="5" name="message" class="form-control rounded-0" placeholder="Message / Additional Details"></textarea>
+                    </div>
+                    <div class="form-group mb-0">
+                        <button type="submit" class="btn btn-primary rounded-0 d-block mx-auto">Book Now</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </div>
+
+    <!-- Success Card (Hidden by default) -->
+    <div class="row mt-5" id="booking-success" style="display: none;">
+        <div class="col-12 tm-bg-gray tm-box text-center">
+            <i class="fas fa-check-circle fa-5x tm-text-primary mb-4"></i>
+            <h3 class="tm-title-gray mb-4">Thanks for booking!</h3>
+            <p class="mb-5">
+                Your appointment request has been received successfully. We have sent a confirmation email to your inbox.
+            </p>
+            <!-- Fake Calendar Container -->
+            <div id="fake-calendar-container"></div>
+        </div>
+    </div>
+
+
+<footer class="container-fluid">
+    <div class="row">
+        <div class="col-lg-6 col-md-6 mb-5 mb-md-0">
+            <p class="mb-2">Copyright &copy; 2024 <span class="tm-text-primary">CoolBreeze HVAC</span>
+            - designed by <a href="https://klarpath.com" class="tm-link-primary" target="_blank">Klarpath.com</a> & <a href="https://londonitschool.co.uk" class="tm-link-primary" target="_blank">LondonITSchool.co.uk</a></p>
+            <p class="small text-muted mb-0">
+                Resources: <a href="https://www.gassaferegister.co.uk/" class="text-muted" target="_blank">Gas Safe Register</a> | <a href="https://energysavingtrust.org.uk/" class="text-muted" target="_blank">Energy Saving Trust</a>
+            </p>
+        </div>
+        <div class="col-lg-6 col-md-6 d-flex align-items-center justify-content-center justify-content-md-end">
+            <div class="mr-3 tm-review-box">
+                <div class="text-md-right">
+                    <span class="d-block mb-2 tm-review-text" style="font-size: 1.2rem; font-weight: bold;">
+                        <span style="color: #4285F4">P</span><span style="color: #DB4437">l</span><span style="color: #F4B400">e</span><span style="color: #4285F4">a</span><span style="color: #0F9D58">s</span><span style="color: #DB4437">e</span>
+                        <span style="color: #4285F4">r</span><span style="color: #DB4437">e</span><span style="color: #F4B400">v</span><span style="color: #4285F4">i</span><span style="color: #0F9D58">e</span><span style="color: #DB4437">w</span>
+                        <span style="color: #4285F4">u</span><span style="color: #DB4437">s</span>
+                    </span>
+                    <div class="tm-star-rating">
+                        <i class="fas fa-star" data-value="1"></i><i class="fas fa-star" data-value="2"></i><i class="fas fa-star" data-value="3"></i><i class="fas fa-star" data-value="4"></i><i class="fas fa-star" data-value="5"></i>
+                    </div>
+                </div>
+            </div>
+            <a rel="nofollow" target="_blank" href="https://fb.com/templatemo" class="tm-social-link">
+                <i class="fab fa-facebook fa-2x tm-social-icon"></i>
+            </a>
+            <a href="https://twitter.com" class="tm-social-link">
+                <i class="fab fa-twitter fa-2x tm-social-icon"></i>
+            </a>
+            <a href="https://linkedin.com" class="tm-social-link">
+                <i class="fab fa-linkedin fa-2x tm-social-icon"></i>
+            </a>
+            <a href="https://youtube.com" class="tm-social-link">
+                <i class="fab fa-youtube fa-2x tm-social-icon"></i>
+            </a>
+            <button id="btn-back-to-top" class="btn btn-primary tm-btn-top" title="Back to Top">
+                <i class="fas fa-arrow-up"></i>
+            </button>
+        </div>
+    </div>
+</footer>
+
+<!-- Review Modal -->
+ <div class="modal fade" id="tmReviewModal" tabindex="-1" role="dialog" aria-labelledby="tmReviewModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="tmReviewModalLabel">Review</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body"></div>
+            </div>
+        </div>
+    </div>
+
+<!-- Chatbot -->
+<div id="tm-chatbot-btn">
+    <i class="fas fa-comments"></i>
+    <span class="tm-chat-text">Ask me anything!</span>
+</div>
+<div id="tm-chatbot-window">
+    <div class="tm-chat-header">
+        <span>CoolBreeze Assistant</span>
+        <i class="fas fa-times" id="tm-chat-close" style="cursor:pointer;"></i>
+    </div>
+    <div class="tm-chat-body"></div>
+    <div class="tm-chat-footer">
+        <input type="text" class="tm-chat-input" placeholder="Type a message...">
+        <button class="tm-chat-send"><i class="fas fa-paper-plane"></i></button>
+    </div>
+</div>
+
+<!-- Call Button -->
+<a href="tel:555-0123" id="tm-call-btn">
+    <i class="fas fa-phone-alt"></i>
+    <span class="tm-call-text">555-0123</span>
+</a>
+
+<script src="js/jquery-3.4.1.min.js"></script>
+<script src="js/bootstrap.min.js"></script>
+<script src="js/parallax.min.js"></script>
+<script src="js/tooplate-script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz-h08TseK40N4RfG8l6wPz7aNHginNnLQX7XApgKGVpHYB8MKkzgwm013ZfhKDtTK7rQ/exec";
+
+    let busySlotsCache = [];
+
+    // Initialize Flatpickr
+    const picker = flatpickr("#date-picker", {
+        enableTime: false, // Disable built-in time picker
+        inline: true, // Show calendar directly on page
+        dateFormat: "Y-m-d",
+        minDate: "today",
+        disable: [], 
+        onChange: function(selectedDates, dateStr, instance) {
+            generateTimeSlots(selectedDates[0]);
+        }
+    });
+
+    // Fetch busy slots from Google Calendar
+    fetch(SCRIPT_URL)
+        .then(response => response.json())
+        .then(busySlots => {
+            if (Array.isArray(busySlots)) {
+                // Store busy slots for the button generation logic
+                busySlotsCache = busySlots.map(slot => {
+                    return {
+                        from: new Date(slot.from),
+                        to: new Date(slot.to)
+                    };
+                });
+                
+                // If a date is already selected (e.g. page reload), refresh slots
+                if(picker.selectedDates.length > 0) {
+                    generateTimeSlots(picker.selectedDates[0]);
+                }
+                console.log("Availability updated from Google Calendar");
+            }
+        })
+        .catch(error => {
+            console.error("Could not fetch availability:", error);
+            // Fallback: Picker still works, just doesn't show busy slots visually
+        });
+
+    function generateTimeSlots(selectedDate) {
+        const container = document.getElementById('time-slots-container');
+        const group = document.getElementById('slots-group');
+        const input = document.getElementById('selected_time');
+        
+        container.innerHTML = '';
+        input.value = '';
+        group.style.display = 'block';
+
+        const startHour = 8;
+        const endHour = 18; // Last slot starts at 16:00
+        const step = 2; // 2 Hours
+
+        for(let h = startHour; h < endHour; h += step) {
+            const slotStart = new Date(selectedDate);
+            slotStart.setHours(h, 0, 0, 0);
+            
+            const slotEnd = new Date(slotStart);
+            slotEnd.setHours(h + step, 0, 0, 0);
+
+            let isBusy = false;
+            
+            // 1. Check if slot is in the past (for today)
+            if(slotStart < new Date()) {
+                isBusy = true;
+            }
+
+            // 2. Check against Google Calendar busy slots
+            if(!isBusy) {
+                for(let busy of busySlotsCache) {
+                    // Overlap check: (StartA < EndB) and (EndA > StartB)
+                    if(slotStart < busy.to && slotEnd > busy.from) {
+                        isBusy = true;
+                        break;
+                    }
+                }
+            }
+
+            const btn = document.createElement('div');
+            btn.className = 'time-slot' + (isBusy ? ' disabled' : '');
+            btn.innerText = `${h}:00 - ${h+step}:00`;
+            
+            if(!isBusy) {
+                btn.onclick = function() {
+                    document.querySelectorAll('.time-slot').forEach(b => b.classList.remove('selected'));
+                    this.classList.add('selected');
+                    input.value = `${h.toString().padStart(2, '0')}:00`;
+                };
+            }
+            container.appendChild(btn);
+        }
+    }
+
+    document.getElementById("booking-form").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const btn = this.querySelector("button[type='submit']");
+        btn.disabled = true;
+        btn.innerText = "Booking...";
+
+        const datePart = this.date.value;
+        const timePart = this.time.value;
+
+        if(!timePart) {
+            alert("Please select a time slot.");
+            btn.disabled = false;
+            btn.innerText = "Book Now";
+            return;
+        }
+
+        const formData = {
+            type: "booking",
+            name: this.name.value,
+            email: this.email.value,
+            phone: this.phone.value,
+            date: datePart,
+            time: timePart,
+            message: this.message.value
+        };
+
+        fetch(SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain" },
+            body: JSON.stringify(formData)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === "success") {
+                // Hide the form and show the success message
+                document.getElementById("booking-section").style.display = "none";
+                document.getElementById("booking-success").style.display = "flex";
+                
+                // Render the fake calendar
+                renderFakeCalendar(formData.date, formData.time, formData.message);
+                
+                this.reset();
+            } else {
+                // Show error message
+                alert(data.message || "Booking failed. Please try again.");
+            }
+            btn.disabled = false;
+            btn.innerText = "Book Now";
+        })
+        .catch(error => {
+            console.error("Error:", error);
+            alert("Something went wrong. Please try again.");
+            btn.disabled = false;
+            btn.innerText = "Book Now";
+        });
+    });
+
+    function renderFakeCalendar(dateStr, timeStr, msgStr) {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        const today = new Date();
+        
+        const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        const daysInMonth = new Date(y, m, 0).getDate();
+        const firstDayIndex = new Date(y, m - 1, 1).getDay(); // 0=Sun
+
+        let html = `<div class="calendar-wrapper">`;
+        html += `<div class="calendar-header">${monthNames[m-1]} ${y}</div>`;
+        html += `<div class="calendar-grid">`;
+        
+        // Day Names
+        const dayNames = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+        dayNames.forEach(dn => html += `<div class="cal-day-name">${dn}</div>`);
+
+        // Empty slots
+        for(let i=0; i<firstDayIndex; i++) html += `<div class="cal-day empty"></div>`;
+
+        // Days
+        for(let i=1; i<=daysInMonth; i++) {
+            let className = "cal-day";
+            // Check if this day is today
+            if(today.getFullYear() === y && today.getMonth() === (m-1) && today.getDate() === i) {
+                className += " current-date";
+            }
+            // Check if this is the booked date (overrides current date style if same day)
+            if(i === d) {
+                className = "cal-day booked-date"; 
+            }
+            html += `<div class="${className}">${i}</div>`;
+        }
+        html += `</div>`; // End grid
+
+        // Details Box
+        html += `<div class="booking-details-box">`;
+        html += `<div><strong>Date:</strong> ${dateStr}</div>`;
+        html += `<div><strong>Time:</strong> ${timeStr}</div>`;
+        if(msgStr) html += `<div class="mt-2"><strong>Message:</strong><br>${msgStr}</div>`;
+        html += `</div>`; // End details
+
+        html += `</div>`; // End wrapper
+
+        document.getElementById("fake-calendar-container").innerHTML = html;
+    }
+</script>
+
+</body>
+</html>
